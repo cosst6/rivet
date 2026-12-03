@@ -1,0 +1,291 @@
+From 2d1bc7224e25ece42dc448eea24dfd0bd93b0cc0 Mon Sep 17 00:00:00 2001
+From: Chirag Sinha <cas06052005@gmail.com>
+Date: Fri, 4 Dec 2026 01:27:06 +0530
+Subject: [PATCH] docs(examples): fix broken file links in example READMEs and
+ add a link check
+
+20 of 29 broken links pointed at files that moved (src/actors.ts,
+src/server.ts, src/backend/registry.ts) into src/index.ts. Adds
+scripts/docs/check-example-links.mjs so moved files are caught.
+---
+ examples/chat-room/README.md                  |  2 +-
+ examples/collaborative-document/README.md     |  4 +-
+ examples/cross-actor-actions/README.md        |  2 +-
+ examples/cursors-raw-websocket/README.md      |  2 +-
+ examples/cursors/README.md                    |  2 +-
+ .../README.md                                 |  6 +-
+ examples/geo-distributed-database/README.md   |  4 +-
+ examples/hello-world/README.md                |  3 +-
+ examples/kitchen-sink/README.md               |  2 +-
+ examples/native-websockets/README.md          |  2 +-
+ examples/raw-websocket-handler/README.md      |  2 +-
+ examples/react/README.md                      |  2 +-
+ examples/sandbox-coding-agent/README.md       |  4 +-
+ examples/scheduling/README.md                 |  2 +-
+ scripts/docs/check-example-links.mjs          | 56 +++++++++++++++++++
+ 15 files changed, 75 insertions(+), 20 deletions(-)
+ create mode 100644 scripts/docs/check-example-links.mjs
+
+diff --git a/examples/chat-room/README.md b/examples/chat-room/README.md
+index 8816e73..9bfd4f9 100644
+--- a/examples/chat-room/README.md
++++ b/examples/chat-room/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ The chat room demonstrates core Rivet Actor patterns for real-time communication:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/chat-room/src/backend/registry.ts)): Defines the `chatRoom` actor with message history state and actions for sending messages and retrieving history
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/chat-room/src/index.ts)): Defines the `chatRoom` actor with message history state and actions for sending messages and retrieving history
+ 
+ ## Resources
+ 
+diff --git a/examples/collaborative-document/README.md b/examples/collaborative-document/README.md
+index 0260f61..993fea8 100644
+--- a/examples/collaborative-document/README.md
++++ b/examples/collaborative-document/README.md
+@@ -23,9 +23,9 @@ npm run dev
+ 
+ The coordinator creates document actors and tracks IDs, while each document actor stores Yjs state in SQLite and broadcasts updates.
+ 
+-- **Coordinator and document actors**: [`src/actors.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/collaborative-document/src/actors.ts)
++- **Coordinator and document actors**: [`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/collaborative-document/src/index.ts)
+ - **React editor and presence UI**: [`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/collaborative-document/frontend/App.tsx)
+-- **Server entry point**: [`src/server.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/collaborative-document/src/server.ts)
++- **Server entry point**: [`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/collaborative-document/src/index.ts)
+ 
+ ## Resources
+ 
+diff --git a/examples/cross-actor-actions/README.md b/examples/cross-actor-actions/README.md
+index c93bb08..f28ed2b 100644
+--- a/examples/cross-actor-actions/README.md
++++ b/examples/cross-actor-actions/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates advanced inter-actor communication patterns:
+ 
+-- **Actor Definitions** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cross-actor-actions/src/backend/registry.ts)): Defines multiple actors (`cart`, `inventory`) that communicate with each other to implement a checkout workflow
++- **Actor Definitions** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cross-actor-actions/src/index.ts)): Defines multiple actors (`cart`, `inventory`) that communicate with each other to implement a checkout workflow
+ 
+ ## Resources
+ 
+diff --git a/examples/cursors-raw-websocket/README.md b/examples/cursors-raw-websocket/README.md
+index 65414b1..1686378 100644
+--- a/examples/cursors-raw-websocket/README.md
++++ b/examples/cursors-raw-websocket/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates low-level WebSocket handling for real-time collaboration:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cursors-raw-websocket/src/backend/registry.ts)): Uses raw `onWebsocket` handler for custom WebSocket protocol implementation
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cursors-raw-websocket/src/index.ts)): Uses raw `onWebsocket` handler for custom WebSocket protocol implementation
+ 
+ ## Resources
+ 
+diff --git a/examples/cursors/README.md b/examples/cursors/README.md
+index c466c06..c07d4b6 100644
+--- a/examples/cursors/README.md
++++ b/examples/cursors/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates real-time collaboration using WebSockets and Rivet Actors:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cursors/src/backend/registry.ts)): Implements the `canvasRoom` actor for tracking cursor positions and managing collaborative canvas state
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/cursors/src/index.ts)): Implements the `canvasRoom` actor for tracking cursor positions and managing collaborative canvas state
+ 
+ ## Resources
+ 
+diff --git a/examples/experimental-durable-streams-ai-agent/README.md b/examples/experimental-durable-streams-ai-agent/README.md
+index 5db8dc8..46d47df 100644
+--- a/examples/experimental-durable-streams-ai-agent/README.md
++++ b/examples/experimental-durable-streams-ai-agent/README.md
+@@ -37,10 +37,10 @@ The architecture uses two durable streams per conversation:
+ 
+ Key implementation details:
+ 
+-- **AI Agent Actor** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/backend/registry.ts)): Defines the `aiAgent` actor that consumes prompts from durable streams and writes AI responses back
+-- **Frontend** ([`src/frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/frontend/App.tsx)): React chat UI that reads/writes to durable streams
++- **AI Agent Actor** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/index.ts)): Defines the `aiAgent` actor that consumes prompts from durable streams and writes AI responses back
++- **Frontend** ([`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/frontend/App.tsx)): React chat UI that reads/writes to durable streams
+ - **Streams Server** ([`src/streams-server/server.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/streams-server/server.ts)): In-memory durable streams server for development
+-- **Message Types** ([`src/backend/types.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/backend/types.ts)): TypeScript types for prompt and response messages
++- **Message Types** ([`src/shared/types.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/experimental-durable-streams-ai-agent/src/shared/types.ts)): TypeScript types for prompt and response messages
+ 
+ ## Resources
+ 
+diff --git a/examples/geo-distributed-database/README.md b/examples/geo-distributed-database/README.md
+index c1612df..b67ce96 100644
+--- a/examples/geo-distributed-database/README.md
++++ b/examples/geo-distributed-database/README.md
+@@ -22,10 +22,10 @@ npm run dev
+ ## Implementation
+ 
+ The UserSession actor saves its region input in `onCreate` and reads and updates session data directly in SQLite, so each update is a single transaction.
+-See the implementation in [`src/actors.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/src/actors.ts).
++See the implementation in [`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/src/index.ts).
+ 
+ The frontend connects with `createInRegion` and displays session locality from the actor's session data.
+-See the client UI in [`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/frontend/App.tsx) and the server wiring in [`src/server.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/src/server.ts).
++See the client UI in [`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/frontend/App.tsx) and the server wiring in [`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/geo-distributed-database/src/index.ts).
+ 
+ ## Resources
+ 
+diff --git a/examples/hello-world/README.md b/examples/hello-world/README.md
+index 5f04226..85f6907 100644
+--- a/examples/hello-world/README.md
++++ b/examples/hello-world/README.md
+@@ -23,8 +23,7 @@ npm run dev
+ 
+ This example demonstrates the core RivetKit concepts with a simple counter:
+ 
+-- **Actor Definition** ([`src/actors.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/hello-world/src/actors.ts)): Counter actor with persistent state and broadcast events
+-- **Server Setup** ([`src/server.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/hello-world/src/server.ts)): Minimal Hono server with RivetKit handler
++- **Actor Definition and Server Setup** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/hello-world/src/index.ts)): Counter actor with a SQLite-backed count and broadcast events, registered and started with `registry.start()`
+ - **React Frontend** ([`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/hello-world/frontend/App.tsx)): Counter component using `useActor` hook and event subscriptions
+ 
+ ## Resources
+diff --git a/examples/kitchen-sink/README.md b/examples/kitchen-sink/README.md
+index 0e7f74e..e33ba4e 100644
+--- a/examples/kitchen-sink/README.md
++++ b/examples/kitchen-sink/README.md
+@@ -43,7 +43,7 @@ The harness uses raw SQLite only. It checks live rows against an operation log,
+ 
+ The kitchen-sink registry imports fixtures and example actors into one setup so each page can expose a curated subset.
+ 
+-See the registry in [`src/actors.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/kitchen-sink/src/actors.ts) and the UI in [`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/kitchen-sink/frontend/App.tsx).
++See the registry in [`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/kitchen-sink/src/index.ts) and the UI in [`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/kitchen-sink/frontend/App.tsx).
+ 
+ ## Resources
+ 
+diff --git a/examples/native-websockets/README.md b/examples/native-websockets/README.md
+index c1dbe75..6fef063 100644
+--- a/examples/native-websockets/README.md
++++ b/examples/native-websockets/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates native WebSocket integration with Rivet Actors:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/native-websockets/src/backend/registry.ts)): Shows how to use native WebSocket APIs with actors for real-time communication
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/native-websockets/src/index.ts)): Shows how to use native WebSocket APIs with actors for real-time communication
+ 
+ ## Resources
+ 
+diff --git a/examples/raw-websocket-handler/README.md b/examples/raw-websocket-handler/README.md
+index d94a56c..50c426e 100644
+--- a/examples/raw-websocket-handler/README.md
++++ b/examples/raw-websocket-handler/README.md
+@@ -24,7 +24,7 @@ npm run dev
+ 
+ This example demonstrates raw WebSocket handling for real-time chat:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/raw-websocket-handler/src/backend/registry.ts)): Uses `onWebSocket` handler for low-level WebSocket protocol control
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/raw-websocket-handler/src/index.ts)): Uses `onWebSocket` handler for low-level WebSocket protocol control
+ 
+ ## Resources
+ 
+diff --git a/examples/react/README.md b/examples/react/README.md
+index 4a6486e..65ccba2 100644
+--- a/examples/react/README.md
++++ b/examples/react/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates React frontend integration with Rivet Actors:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/react/src/backend/registry.ts)): Backend actors with React frontend integration using type-safe hooks
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/react/src/index.ts)): Backend actors with React frontend integration using type-safe hooks
+ 
+ ## Resources
+ 
+diff --git a/examples/sandbox-coding-agent/README.md b/examples/sandbox-coding-agent/README.md
+index 3f28e53..9e686c6 100644
+--- a/examples/sandbox-coding-agent/README.md
++++ b/examples/sandbox-coding-agent/README.md
+@@ -30,9 +30,9 @@ pnpm dev
+ 
+ The example keeps a thin UI-facing agent actor, but the sandbox lifecycle and sandbox-agent API now live behind `sandboxActor(...)`.
+ 
+-- **Sandbox actor integration** ([`src/actors.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/sandbox-coding-agent/src/actors.ts))
++- **Sandbox actor integration** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/sandbox-coding-agent/src/index.ts))
+ - **Frontend orchestration** ([`frontend/App.tsx`](https://github.com/rivet-dev/rivet/tree/main/examples/sandbox-coding-agent/frontend/App.tsx))
+-- **Server entry point** ([`src/server.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/sandbox-coding-agent/src/server.ts))
++- **Server entry point** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/sandbox-coding-agent/src/index.ts))
+ 
+ ## Resources
+ 
+diff --git a/examples/scheduling/README.md b/examples/scheduling/README.md
+index 44a15cf..65cfe0f 100644
+--- a/examples/scheduling/README.md
++++ b/examples/scheduling/README.md
+@@ -23,7 +23,7 @@ npm run dev
+ 
+ This example demonstrates time-based task scheduling in Rivet Actors:
+ 
+-- **Actor Definition** ([`src/backend/registry.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/scheduling/src/backend/registry.ts)): Shows how to use `schedule.at()` and `schedule.after()` to schedule future actions with persistent state
++- **Actor Definition** ([`src/index.ts`](https://github.com/rivet-dev/rivet/tree/main/examples/scheduling/src/index.ts)): Shows how to use `schedule.at()` and `schedule.after()` to schedule future actions with persistent state
+ 
+ ## Resources
+ 
+diff --git a/scripts/docs/check-example-links.mjs b/scripts/docs/check-example-links.mjs
+new file mode 100644
+index 0000000..7daaf68
+--- /dev/null
++++ b/scripts/docs/check-example-links.mjs
+@@ -0,0 +1,56 @@
++#!/usr/bin/env node
++// Fails when an example README links to a file in this repository that does
++// not exist, for example after code moves from src/actors.ts to src/index.ts.
++//
++// Checks two kinds of links in examples/*/README.md:
++//   - https://github.com/rivet-dev/rivet/(tree|blob)/main/<path>
++//   - relative links such as ./src/index.ts or ../shared/file.ts
++//
++// Usage: node scripts/docs/check-example-links.mjs
++
++import { existsSync, readdirSync, readFileSync } from "node:fs";
++import { dirname, join, normalize, relative, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++
++const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
++const examplesDir = join(root, "examples");
++const REPO_LINK = /^https:\/\/github\.com\/rivet-dev\/rivet\/(?:tree|blob)\/main\/(.+)$/;
++const MD_LINK = /\[[^\]]*\]\(([^)\s]+)\)/g;
++
++const broken = [];
++let checked = 0;
++
++for (const name of readdirSync(examplesDir).sort()) {
++	const readme = join(examplesDir, name, "README.md");
++	if (!existsSync(readme)) continue;
++
++	const lines = readFileSync(readme, "utf8").split("\n");
++	lines.forEach((line, i) => {
++		for (const match of line.matchAll(MD_LINK)) {
++			const target = match[1].split("#")[0];
++			if (!target) continue;
++
++			let path;
++			const repo = target.match(REPO_LINK);
++			if (repo) {
++				path = join(root, decodeURIComponent(repo[1]));
++			} else if (/^\.{0,2}\//.test(target) && !target.startsWith("/")) {
++				path = normalize(join(examplesDir, name, target));
++			} else {
++				continue; // external site or site-relative docs link
++			}
++
++			checked++;
++			if (!existsSync(path)) {
++				broken.push(`${relative(root, readme)}:${i + 1}  ${relative(root, path)}`);
++			}
++		}
++	});
++}
++
++if (broken.length > 0) {
++	console.error(`Broken links in example READMEs (${broken.length} of ${checked}):`);
++	for (const b of broken) console.error(`  ${b}`);
++	process.exit(1);
++}
++console.log(`All ${checked} repository links in example READMEs resolve.`);
+-- 
+2.43.0
+

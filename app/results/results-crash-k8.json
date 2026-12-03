@@ -1,0 +1,9 @@
+{
+  "run": "crash-k8",
+  "model": "simulated-model",
+  "done": 40,
+  "accuracy": 82.5,
+  "model_calls": 51,
+  "cases_retried_after_model_errors": 9,
+  "finished_cases_rerun_after_crash": 0
+}
