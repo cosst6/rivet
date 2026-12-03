@@ -1,0 +1,9 @@
+{
+  "run": "demo-1796327089",
+  "model": "simulated-model",
+  "done": 40,
+  "accuracy": 82.5,
+  "model_calls": 54,
+  "cases_retried_after_model_errors": 11,
+  "finished_cases_rerun_after_crash": 0
+}

@@ -1,0 +1,7 @@
+{
+  "run": "naive-k8",
+  "done": 40,
+  "accuracy": 82.5,
+  "model_calls": 67,
+  "finished_cases_rerun_after_crash": 8
+}

@@ -1,0 +1,7 @@
+{
+  "run": "naive-a",
+  "done": 40,
+  "accuracy": 82.5,
+  "model_calls": 64,
+  "finished_cases_rerun_after_crash": 15
+}

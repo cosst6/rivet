@@ -1,0 +1,22 @@
+{
+  "name": "durable-eval-runner",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "server": "tsx src/server.ts",
+    "dashboard": "tsx src/dashboard.ts",
+    "crash-test": "./scripts/crash-test.sh",
+    "naive-crash-test": "./scripts/naive-crash-test.sh",
+    "check-types": "tsc -p ."
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "rivetkit": "^3.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

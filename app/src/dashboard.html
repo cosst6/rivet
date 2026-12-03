@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Durable Eval Runner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262a33;--text:#e7e9ee;--muted:#9aa1ad;--ok:#3fb67b;--bad:#e5534b;--warn:#d29922;--acc:#ff4f00}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:960px;margin:0 auto;padding:32px 20px}
+  h1{font-size:22px;margin:0} .sub{color:var(--muted);margin:4px 0 20px}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em} .v{font-size:26px;font-weight:600;margin-top:2px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+  .up{background:#123524;color:#7ee2a8} .down{background:#3b1414;color:#ff9d97}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .bar{height:12px;background:#22262e;border-radius:6px;overflow:hidden;margin:18px 0 6px}
+  .fill{height:100%;background:var(--acc);transition:width .3s}
+  .grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:14px}
+  .cell{aspect-ratio:1;border-radius:3px;background:#22262e;position:relative}
+  .cell.ok{background:var(--ok)} .cell.bad{background:var(--bad)} .cell.rerun{outline:2px solid var(--warn);outline-offset:1px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px} td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left} th{color:var(--muted);font-weight:500}
+  .legend{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:8px} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .events{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);max-height:120px;overflow:auto;margin-top:8px}
+</style></head>
+<body><main>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h1>Durable Eval Runner</h1><div class="sub">Each test case is a Rivet Workflow step. Kill the server and the run resumes where it stopped.</div></div>
+    <span id="srv" class="pill down"><span class="dot"></span><span>connecting…</span></span>
+  </div>
+  <div class="row">
+    <div class="card"><div class="k">Cases done</div><div class="v" id="done">–</div></div>
+    <div class="card"><div class="k">Accuracy</div><div class="v" id="acc">–</div></div>
+    <div class="card"><div class="k">Model calls</div><div class="v" id="calls">–</div></div>
+    <div class="card"><div class="k">Finished cases re-run</div><div class="v" id="rerun">–</div></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+  <div class="card" style="margin-top:12px">
+    <div class="k">Test cases (40)</div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>correct</span><span><i style="background:var(--bad)"></i>wrong</span><span><i style="background:#22262e"></i>not run yet</span><span><i style="outline:2px solid var(--warn)"></i>retried after a model error</span></div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="k">Latest results</div>
+    <table><thead><tr><th>#</th><th>Question</th><th>Expected</th><th>Model</th><th>Tries</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="k">Server events</div><div class="events" id="ev"></div></div>
+</main>
+<script>
+const run = new URLSearchParams(location.search).get("run") || "demo";
+const grid = document.getElementById("grid");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "cell"; d.id = "c" + i; grid.appendChild(d); }
+let last = null, results = {};
+function log(t){ const e=document.getElementById("ev"); e.innerHTML = `<div>${new Date().toLocaleTimeString()} · ${t}</div>` + e.innerHTML; }
+async function tick(){
+  let s; try { s = await (await fetch("/api/status?run=" + run)).json(); } catch { return; }
+  const srv = document.getElementById("srv");
+  if (s.server !== last) { log(s.server === "up" ? "Rivet server is up" : "Rivet server is DOWN"); last = s.server; }
+  srv.className = "pill " + (s.server === "up" ? "up" : "down");
+  srv.lastElementChild.textContent = s.server === "up" ? (s.report?.status === "completed" ? "completed" : "server up · running") : "server down";
+  document.getElementById("calls").textContent = s.calls;
+  if (!s.report) return;
+  const r = s.report;
+  for (const row of r.rows) results[row.id] = row;
+  document.getElementById("done").textContent = `${r.done} / ${r.total}`;
+  document.getElementById("acc").textContent = r.accuracy == null ? "–" : (100 * r.accuracy).toFixed(1) + "%";
+  document.getElementById("fill").style.width = (100 * r.done / r.total) + "%";
+  // A finished case sent to the model again after its result was saved = wasted work.
+  document.getElementById("rerun").textContent = s.reruns;
+  for (const [id, row] of Object.entries(results)) {
+    const el = document.getElementById("c" + id); if (!el) continue;
+    el.className = "cell " + (row.correct ? "ok" : "bad") + (row.tries > 1 ? " rerun" : "");
+    el.title = `#${id} ${row.question}  expected ${row.expected}, got ${row.output}, tries ${row.tries}`;
+  }
+  document.getElementById("rows").innerHTML = r.rows.slice(-8).reverse().map(x => `<tr><td>${x.id}</td><td>${x.question}</td><td>${x.expected}</td><td style="color:${x.correct ? "var(--ok)" : "var(--bad)"}">${x.output}</td><td>${x.tries}</td></tr>`).join("");
+}
+setInterval(tick, 700); tick();
+</script></body></html>
